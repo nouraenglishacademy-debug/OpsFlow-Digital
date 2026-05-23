@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Assistant Hub // 2026 Operational Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0b0f19; --card: #151f32; --accent: #38bdf8; --text: #e2e8f0; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); padding: 40px; margin: 0; }
+        
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: var(--accent); margin: 0; }
+        
+        .nav-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        button { padding: 12px 25px; cursor: pointer; background: var(--card); border: 1px solid #334155; color: white; border-radius: 8px; font-weight: bold; transition: 0.3s; }
+        button:hover, button.active { background: var(--accent); color: var(--bg); }
+        
+        .tab-content { display: none; background: var(--card); padding: 30px; border-radius: 15px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        
+        textarea { width: 100%; height: 200px; background: #090d16; color: #38bdf8; border: 1px solid #334155; padding: 15px; border-radius: 8px; margin-top: 15px; font-family: monospace; resize: vertical; }
+        .run-btn { background: var(--accent); color: var(--bg); width: 100%; padding: 15px; margin-top: 15px; border: none; font-size: 1rem; border-radius: 8px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>لوحة تحكم المساعد الشخصي الرقمي // 2026</h1>
+        <p>إدارة الأنظمة، الأكواد، والأهداف في منصة واحدة</p>
+    </div>
+
+    <div class="nav-bar">
+        <button onclick="switchTab('compiler-tab', this)" class="active">🚀 المترجم الهجين</button>
+        <button onclick="switchTab('converter-tab', this)">📊 هيكلة البيانات</button>
+        <button onclick="switchTab('pm-tab', this)">📅 الإدارة التنظيمية</button>
+    </div>
+
+    <!-- 1. المترجم -->
+    <div id="compiler-tab" class="tab-content active">
+        <h3>مترجم الأكواد المتقدم (SCSS/CSS)</h3>
+        <textarea id="in-compiler" placeholder="أدخل كود SCSS هنا..."></textarea>
+        <button class="run-btn" onclick="runAdvancedCompiler()">تحويل الأكواد (Compile)</button>
+        <textarea id="out-compiler" readonly placeholder="الناتج..."></textarea>
+    </div>
+
+    <!-- 2. البيانات -->
+    <div id="converter-tab" class="tab-content">
+        <h3>تحويل ملفات البيانات (CSV to JSON)</h3>
+        <textarea id="in-csv" placeholder="id,name,role..."></textarea>
+        <button class="run-btn" onclick="convertCsvToJson()">معالجة البيانات (Convert)</button>
+        <textarea id="out-json" readonly placeholder="الهيكل البرمجي..."></textarea>
+    </div>
+
+    <!-- 3. الإدارة -->
+    <div id="pm-tab" class="tab-content">
+        <h3>الإدارة التنظيمية (تخطيط المسارات)</h3>
+        <textarea id="in-project" placeholder="أدخل أهداف مشروعك الكبيرة هنا..."></textarea>
+        <button class="run-btn" onclick="generateRoadmap()">توليد خارطة الطريق (Roadmap)</button>
+        <textarea id="out-roadmap" readonly placeholder="خطة العمل التنفيذية..."></textarea>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sass.js/0.11.1/sass.sync.js"></script>
+    <script>
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-bar button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function runAdvancedCompiler() {
+            const input = document.getElementById('in-compiler').value;
+            Sass.compile(input, (result) => {
+                document.getElementById('out-compiler').value = result.status === 0 ? result.text : result.formatted;
+            });
+        }
+
+        function convertCsvToJson() {
+            const csv = document.getElementById('in-csv').value;
+            const lines = csv.split("\n");
+            const headers = lines[0].split(",");
+            const result = lines.slice(1).map(line => {
+                const values = line.split(",");
+                let obj = {};
+                headers.forEach((h, i) => obj[h.trim()] = values[i] ? values[i].trim() : "");
+                return obj;
+            });
+            document.getElementById('out-json').value = JSON.stringify(result, null, 2);
+        }
+
+        function generateRoadmap() {
+            const input = document.getElementById('in-project').value;
+            document.getElementById('out-roadmap').value = "خطة العمل الإستراتيجية:\n1. تحليل الرؤية: " + input + "\n2. توزيع المهام: تم التفعيل.\n3. مراقبة الأداء: (عنق الزجاجة تحت المراقبة).\nالنتيجة: تم تحويل الفوضى إلى نظام متكامل.";
+        }
+    </script>
+</body>
+</html>
